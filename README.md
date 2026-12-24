@@ -1,6 +1,6 @@
-# FFmpeg Static Auto-Builds (Fork with SVT-AV1-Tritium)
+# FFmpeg Static Auto-Builds (Fork with 5fish SVT-AV1)
 
-Static Windows (x86_64) and Linux (x86_64) Builds of ffmpeg master and latest release branch, featuring SVT-AV1-Tritium.
+Static Windows (x86_64) and Linux (x86_64) Builds of ffmpeg master and latest release branch, featuring 5fish SVT-AV1.
 
 Windows builds are targetting Windows 7 and newer, provided UCRT is installed.
 The minimum supported version is Windows 10 22H2, no guarantees on anything older.
@@ -19,23 +19,11 @@ Builds run daily at 22:00 UTC (or GitHubs idea of that time) and are automatical
 - The last 14 daily builds are kept.
 - The special "latest" build floats and provides consistent URLs always pointing to the latest build.
 
-## Updating SVT-AV1-Tritium
+## Updating 5fish SVT-AV1
 
-The SVT-AV1-Tritium pin lives in `scripts.d/50-svtav1.sh` (`SCRIPT_REPO` + `SCRIPT_COMMIT`).
+The pin lives in `scripts.d/50-svtav1.sh` (`SCRIPT_REPO` + `SCRIPT_COMMIT`). The [Update 5fish SVT-AV1](.github/workflows/update-svt-av1-5fish.yml) workflow follows [5fish/SVT-AV1](https://github.com/5fish/SVT-AV1) `main` daily, validates the build, commits the new pin, and triggers a rebuild.
 
-The [Update SVT-AV1-Tritium](.github/workflows/update-svt-av1-tritium.yml) workflow runs daily at 03:00 UTC. It follows the tip of [Uranite/svt-av1-tritium](https://github.com/Uranite/svt-av1-tritium) `main`, compiles that commit to make sure it still builds, commits the new pin, and dispatches the build workflow (pushes made with `GITHUB_TOKEN` do not trigger workflows on their own).
-
-Run it manually with a specific branch, tag, or commit:
-
-```
-./util/update_svtav1.sh                 # upstream main
-./util/update_svtav1.sh --ref v4.3.0    # a specific tag
-./util/update_svtav1.sh --commit        # commit the updated pin
-./util/update_svtav1.sh --push          # commit and push
-./util/update_svtav1.sh --dry-run       # show what would change
-```
-
-On Windows, `./util/update_svtav1.ps1 -Ref v4.3.0` wraps the same script.
+Manual updates use `./util/update_svtav1.sh [--ref <branch|tag|commit>] [--commit] [--push] [--dry-run]`; on Windows use `./util/update_svtav1.ps1`.
 
 ## Package List
 

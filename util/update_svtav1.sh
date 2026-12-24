@@ -1,6 +1,6 @@
 #!/bin/bash
 #
-# Pin scripts.d/50-svtav1.sh to a newer SVT-AV1-Tritium commit.
+# Pin scripts.d/50-svtav1.sh to a newer 5fish SVT-AV1 commit.
 #
 # By default the tip of upstream main is used. Pass --ref to follow a
 # different branch, tag, or full commit instead (e.g. --ref v4.3.0).
@@ -8,11 +8,11 @@
 # Usage:
 #   util/update_svtav1.sh [--ref <branch|tag|commit>] [--commit] [--push] [--dry-run]
 #
-#   --commit  Commit the updated pin as "SVT-AV1-Tritium <version>"
+#   --commit  Commit the updated pin as "5fish SVT-AV1 <version>"
 #   --push    Commit and push the current branch
 #
 # When GITHUB_OUTPUT is set, changed/commit/version/repo are written there
-# for the update-svt-av1-tritium workflow.
+# for the update-svt-av1-5fish workflow.
 
 set -euo pipefail
 
@@ -127,7 +127,7 @@ if [[ "$DO_COMMIT" == "1" ]]; then
         echo "Nothing to commit"
     else
         git add -- "$SCRIPT"
-        git commit -m "SVT-AV1-Tritium $VERSION" -- "$SCRIPT"
+        git commit -m "5fish SVT-AV1 $VERSION" -- "$SCRIPT"
         echo "Committed $VERSION"
         if [[ "$DO_PUSH" == "1" ]]; then
             git push
