@@ -1,7 +1,7 @@
 #!/bin/bash
 
 SCRIPT_REPO="https://github.com/5fish/SVT-AV1.git"
-SCRIPT_COMMIT="d9ab687b7129c66d6765732e0b0c2bdf4b43fb4e"
+SCRIPT_COMMIT="3c7446ff4c715a823172e97a42e7b27e04ea41d0"
 
 ffbuild_enabled() {
     [[ $TARGET == win32 ]] && return -1
